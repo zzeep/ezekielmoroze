@@ -1,0 +1,19 @@
+---
+import type { Publication } from '../lib/content';
+interface Props { paper: Publication; brief?: boolean }
+const { paper: p, brief } = Astro.props;
+const where = [p.venue, p.detail].filter(Boolean);
+---
+<li id={brief ? undefined : p.key}>
+  <h3 style={brief && 'font: inherit; font-weight: 600'}>{p.url ? <a href={p.url}>{p.title}</a> : p.title}</h3>
+  <p>{p.authors.map((a, i) => <>{i > 0 && ', '}{a.me ? <b>{a.text}</b> : a.text}{a.equal && '*'}</>)}</p>
+  <p class="venue">{where.length > 0 && <><i>{p.venue}</i>{p.detail && ` ${p.detail}`}, </>}{p.year}{p.status && `. ${p.status}`}{p.anyEqual && '. *Equal contribution'}</p>
+  {brief && p.url && <p class="venue print-only">{p.url}</p>}
+  {!brief && p.summary && <p class="summary">{p.summary}</p>}
+  {!brief && (
+    <div class="actions">
+      {p.actions.map((a) => <a href={a.href}>{a.label}</a>)}
+      <button type="button" data-bibtex={p.bibtex} aria-label={`Copy BibTeX for ${p.title}`}>Copy BibTeX</button>
+    </div>
+  )}
+</li>

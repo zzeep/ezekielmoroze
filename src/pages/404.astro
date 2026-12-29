@@ -1,0 +1,10 @@
+---
+import Page from '../layouts/Page.astro';
+import { page } from '../lib/content';
+---
+<Page title="Page not found" description="This page does not exist.">
+  <section class="section">
+    <h1>Page not found</h1>
+    <p class="prose">Nothing lives at this address. <a href={page()}>Go to the home page</a> or <a href={page('cv/')}>see the CV</a>.</p>
+  </section>
+</Page>

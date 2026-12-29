@@ -1,0 +1,86 @@
+---
+import Page from '../layouts/Page.astro';
+import Paper from '../components/Paper.astro';
+import Neuron from '../components/Neuron.astro';
+import { Bio, link, profile, profileLinks, publications, research, roleInline } from '../lib/content';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  jobTitle: profile.role,
+  description: profile.summary,
+  url: new URL(import.meta.env.BASE_URL, Astro.site).href,
+  sameAs: profileLinks.map(([, url]) => url),
+};
+---
+<Page title={`${profile.name}, ${roleInline}`} description={profile.summary} jsonLd={jsonLd}>
+  <div class="hero">
+    <div class="intro">
+      <h1>{profile.name}</h1>
+      <div>
+        <p>{profile.role}</p>
+        <p>{profile.summary}</p>
+        {(profile.email || profileLinks.length > 0) && (
+          <ul class="contact" aria-label="Contact and profiles">
+            {profile.email && <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>}
+            {profileLinks.map(([label, url]) => <li><a href={url} rel="me">{label}</a></li>)}
+          </ul>
+        )}
+      </div>
+    </div>
+  </div>
+
+  <section class="section" id="about" aria-labelledby="about-h">
+    <div>
+      <h2 id="about-h">About</h2>
+      {profile.photo && <img src={link(profile.photo, 'content/bio.md')} alt={profile.photo_alt || `Portrait of ${profile.name}`} class="portrait" width="800" height="1000" loading="lazy" />}
+    </div>
+    <div class="prose about"><Bio /></div>
+  </section>
+
+  <section class="hero model" aria-label="Simulated neuron">
+    <Neuron />
+  </section>
+
+  <section class="section" id="research" aria-labelledby="research-h">
+    <h2 id="research-h">Research</h2>
+    <div>
+      {research.map((r) => (
+        <article class="project">
+          <h3>{r.title}</h3>
+          {r.image && (
+            <figure>
+              <img src={link(r.image, `Research page "${r.title}"`)} alt={r.image_alt} loading="lazy" />
+              {r.caption && <figcaption>{r.caption}</figcaption>}
+            </figure>
+          )}
+          <div class="prose">
+            <r.Content />
+            {r.paper && <p><a href={publications.find((p) => p.key === r.paper)?.url ?? `#${r.paper}`}>Read the paper</a></p>}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section" id="publications" aria-labelledby="publications-h">
+    <h2 id="publications-h">Publications</h2>
+    <ul class="papers">
+      {publications.map((p) => <Paper paper={p} />)}
+    </ul>
+  </section>
+</Page>
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-bibtex]')) {
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.bibtex!);
+        button.textContent = 'Copied';
+      } catch {
+        button.textContent = 'Copy blocked by browser';
+      }
+      setTimeout(() => (button.textContent = 'Copy BibTeX'), 2000);
+    });
+  }
+</script>

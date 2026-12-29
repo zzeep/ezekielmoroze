@@ -1,0 +1,30 @@
+---
+---
+<div class="trace">
+  <canvas id="trace" role="img" aria-label="Live membrane voltage of a simulated neuron, with its excitatory and inhibitory input spikes drawn underneath."></canvas>
+</div>
+<div class="legend">
+  <p>
+    Neural models like the Hodgkin–Huxley model shown in the voltage trace above allow us to investigate
+    functional implications of anatomical changes in health and disease. The above model shows how a neuron
+    behaves under different frequencies of excitatory and <span class="key">inhibitory</span> input.
+  </p>
+  <div class="controls">
+    <label for="excitation"><span>Excitatory input</span>
+      <input id="excitation" type="range" min="0" max="15" step="0.5" value="5" />
+      <output for="excitation" id="excitation-value">5 Hz</output>
+    </label>
+    <label for="inhibition"><span>Inhibitory input</span>
+      <input id="inhibition" type="range" min="0" max="60" step="1" value="20" />
+      <output for="inhibition" id="inhibition-value">20 Hz</output>
+    </label>
+    <div class="row">
+      <button type="button" id="pause">Pause</button>
+      <span id="readout"></span>
+    </div>
+  </div>
+</div>
+<noscript><style>.trace, .legend { display: none; }</style></noscript>
+<script>
+  import '../scripts/neuron-view.js';
+</script>

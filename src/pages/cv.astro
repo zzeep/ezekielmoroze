@@ -1,0 +1,39 @@
+---
+import Page from '../layouts/Page.astro';
+import Paper from '../components/Paper.astro';
+import { cv, hasFile, page, profile, publications, roleInline } from '../lib/content';
+// "*text*" becomes italic: odd pieces of the split are the ones between asterisks.
+const italics = (text: string) => text.split(/\*([^*]+)\*/);
+const lines = (n?: string | string[]) => (typeof n === 'string' ? n.trim().split('\n') : []);
+---
+<Page title={`CV, ${profile.name}`} description={`Curriculum vitae of ${profile.name}, ${roleInline}.`}>
+  <div class="cv">
+    <div class="cv-head">
+      <h1><span class="print-only">{profile.name}</span><span class="screen-only">Curriculum vitae</span></h1>
+      <p>{profile.role}</p>
+      {profile.email && <p class="print-only">{profile.email}</p>}
+      {hasFile('cv.pdf') && <div class="actions"><a href={page('cv.pdf')}>Download PDF</a></div>}
+    </div>
+    {cv.map((section) => (
+      <section class="section">
+        <h2>{section.heading}</h2>
+        {section.publications ? (
+          <ul class="papers">{publications.map((p) => <Paper paper={p} brief />)}</ul>
+        ) : (
+          <dl>
+            {(section.entries ?? []).map((e) => (
+              <>
+                <dt>{e.when}</dt>
+                <dd>
+                  <b>{e.what}</b>{e.where && <><br />{e.where}</>}
+                  {lines(e.notes).map((l) => <><br />{italics(l).map((t, i) => (i % 2 ? <i>{t}</i> : t))}</>)}
+                  {Array.isArray(e.notes) && <ul>{e.notes.map((n) => <li>{italics(n).map((t, i) => (i % 2 ? <i>{t}</i> : t))}</li>)}</ul>}
+                </dd>
+              </>
+            ))}
+          </dl>
+        )}
+      </section>
+    ))}
+  </div>
+</Page>

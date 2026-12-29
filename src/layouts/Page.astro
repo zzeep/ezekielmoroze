@@ -1,0 +1,53 @@
+---
+import '../styles/site.css';
+import { page, profile, profileLinks, hasFile } from '../lib/content';
+
+interface Props { title: string; description: string; jsonLd?: object }
+const { title, description, jsonLd } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const onCv = Astro.url.pathname.replace(/\/$/, '').endsWith('/cv');
+const social = hasFile('images/social.png') && new URL(page('images/social.png'), Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="only light" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={page('favicon.svg')} />
+    <link rel="sitemap" href={page('sitemap-index.xml')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {social && <meta property="og:image" content={social} />}
+    {social && <meta name="twitter:card" content="summary_large_image" />}
+    {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div style="background: var(--field); color: var(--field-ink)">
+      <header class="bar">
+        <a href={page()}>{onCv ? profile.name : 'Home'}</a>
+        <nav aria-label="Main">
+          <a href={page('#research')}>Research</a>
+          <a href={page('#publications')}>Publications</a>
+          <a href={page('cv/')} aria-current={onCv ? 'page' : undefined}>CV</a>
+        </nav>
+      </header>
+    </div>
+    <main id="main"><slot /></main>
+    <footer class="foot">
+      {(profile.email || profileLinks.length > 0) && (
+        <ul aria-label="Contact and profiles">
+          {profile.email && <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>}
+          {profileLinks.map(([label, url]) => <li><a href={url} rel="me">{label}</a></li>)}
+        </ul>
+      )}
+      <p>© {new Date().getFullYear()} {profile.name}</p>
+    </footer>
+  </body>
+</html>

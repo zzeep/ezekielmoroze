@@ -1,0 +1,88 @@
+# Each section has a heading and a list of entries.
+# An entry needs "what". "when", "where" and "notes" are optional.
+# For several lines of notes, write "notes: |" and put each line below it.
+# For bullet points, start each of those lines with a dash and drop the "|".
+# Put *asterisks* around words for italics.
+# Put quotes around any one-line text that contains a colon.
+
+- heading: Education
+  entries:
+    - when: 2026 to present
+      what: PhD, Computational Neuroscience and Human Physiology
+      where: Boston University
+      notes: Advisor Basilis Zikopoulos
+    - when: 2022 to 2026
+      what: Bachelor of Arts, Neuroscience, summa cum laude
+      where: Boston University
+      notes: |
+        Minors in Computer Science and Mathematics. GPA 3.98/4.0
+        Honors thesis: *Interneuron Deficits in Dorsolateral Prefrontal Cortex Shape Atypical Attention in Autism Spectrum Disorder*
+
+# This one fills itself from publications.bib.
+- heading: Publications
+  publications: true
+
+- heading: Research experience
+  entries:
+    - when: 2026 to present
+      what: Doctoral researcher, Human Systems Neuroscience Lab
+      where: Boston University
+    - when: 2025 to 2026
+      what: Honors thesis researcher, Human Systems Neuroscience Lab
+      where: Boston University, with Basilis Zikopoulos
+      notes:
+        - Built a biophysical model of the prefrontal cortex microcircuit from nonhuman primate anatomical data and working memory recordings
+    - when: 2023 to present
+      what: Researcher, Computational Neuroscience and Vision Lab
+      where: Boston University, with Arash Yazdanbakhsh
+      notes:
+        - Deep learning and interpretability for brain imaging
+        - Built a FreeSurfer MRI preprocessing pipeline and accompanying guides
+        - Wrote biophysical modeling code used to teach lab members how spiking neurons, ionotropic and metabotropic synapses, and multicompartment models work
+
+- heading: Talks and posters
+  entries:
+    - when: November 2026
+      what: Detecting regional and network-level disruption in early Parkinson's using explainable 3D deep networks
+      where: Poster, Neuroscience of the Everyday World, Boston, MA
+      notes: Moroze E, Zikopoulos B, Yazdanbakhsh A
+    - when: April 2026
+      what: Interneuron deficits in dorsolateral prefrontal cortex shape atypical attention in autism spectrum disorder
+      where: Talk, public honors thesis defense, Undergraduate Program in Neuroscience, Boston University
+      notes: "Committee: B. Zikopoulos, A. Yazdanbakhsh, M. Medalla"
+    - when: October 2025
+      what: Modeling the impacts of connectivity changes in the lateral prefrontal cortex on attention dysfunction in autism spectrum disorder
+      where: Poster, UROP Symposium, Boston, MA
+      notes: Moroze E, Zikopoulos B, Yazdanbakhsh A
+    - when: October 2024
+      what: Analysis of cortical degeneration in Parkinson's disease using explainable AI and deep learning
+      where: Poster, UROP Symposium, Boston, MA
+      notes: Moroze E, Zikopoulos B, Yazdanbakhsh A
+
+- heading: Guest lectures
+  entries:
+    - when: Spring 2026
+      what: Computing Visuospatial Working Memory in the Lateral Prefrontal Cortex
+      where: NE 204, Introduction to Computational Models of Brain and Behavior, Boston University
+      notes: 150 students
+    - when: Spring 2025
+      what: "Deep Neural Networks: Cognition in Silico"
+      where: NE 204, Introduction to Computational Models of Brain and Behavior, Boston University
+      notes: 150 students
+    - when: Fall 2024
+      what: Analysis of Cortical Degeneration in Parkinson's Disease using Explainable AI and Deep Learning
+      where: NE 212, Introduction to MATLAB Programming for Research in Psychological and Brain Sciences, Boston University
+      notes: 100 students
+
+- heading: Funding and honors
+  entries:
+    - when: 2024 to 2025
+      what: Undergraduate Research Opportunities Program (UROP) Student Research Award, three-time recipient
+      where: Boston University
+      notes: Summer 2024, Fall 2024 and Summer 2025. $13,500 total funding
+    - when: May 2026
+      what: Departmental Honors in Neuroscience
+      where: Boston University
+    - when: 2022 to 2026
+      what: Dean's List, all eight semesters
+      where: Boston University
