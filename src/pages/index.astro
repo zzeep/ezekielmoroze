@@ -14,7 +14,7 @@ const jsonLd = {
   sameAs: profileLinks.map(([, url]) => url),
 };
 ---
-<Page title={`${profile.name}, ${roleInline}`} description={profile.summary} jsonLd={jsonLd}>
+<Page title={profile.name} description={profile.summary} jsonLd={jsonLd}>
   <div class="hero">
     <div class="intro">
       <h1>{profile.name}</h1>
