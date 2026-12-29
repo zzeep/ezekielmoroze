@@ -160,8 +160,6 @@ new ResizeObserver(() => {
   if (samples.length < shown()) refill();
   draw();
 }).observe(canvas);
-// Canvas text does not wait for web fonts, so redraw once the font arrives.
-document.fonts?.load(font).then(draw);
 
 measure();
 readSliders();
@@ -169,3 +167,6 @@ refill();
 draw();
 describe();
 update();
+
+// Canvas text does not wait for web fonts, so redraw once the font arrives.
+document.fonts?.load(font).then(draw);
